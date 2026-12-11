@@ -1,0 +1,310 @@
+{
+  "config": {
+    "spot_symbol": "NIFTY 50",
+    "option_prefix": "NIFTY",
+    "strike_step": 50,
+    "lot_size": 75,
+    "capital_inr": 200000.0,
+    "entry_time": "09:20",
+    "exit_time": "15:15",
+    "eod_report_time": "15:25",
+    "max_loss_pct": 1.5,
+    "target_profit_pct": 3.0,
+    "otm_offset_strikes": 2,
+    "itm_offset_strikes": 2,
+    "option_side": "CE",
+    "trade_direction": "BUY",
+    "strategy_start_date": "2026-01-01",
+    "use_since_start": true,
+    "hist_days": 30,
+    "combo_weights": {
+      "OTM": 0.25,
+      "ATM": 0.35,
+      "ITM": 0.4
+    },
+    "state_file": "strategy_tracker_state.json",
+    "moneyness_modes": [
+      "OTM",
+      "ATM",
+      "ITM"
+    ]
+  },
+  "daily_logs": [
+    {
+      "date": "2026-12-11",
+      "status": "LOSS",
+      "entry_spot": 24500.0,
+      "exit_spot": 24500.0,
+      "ticks_count": 2,
+      "combo_net_pnl": -4165.97,
+      "total_net_pnl": -13120.62,
+      "total_return_pct": -2.08,
+      "is_profit": false,
+      "best_mode": "ITM",
+      "worst_mode": "OTM",
+      "modes": {
+        "OTM": {
+          "strike": 24600,
+          "entry_prem": 80.0,
+          "exit_prem": 75.0,
+          "net_pnl": -5610.0,
+          "return_pct_on_capital": -2.8,
+          "is_profit": false,
+          "exit_reason": "STOP_LOSS (-1.5%)"
+        },
+        "ATM": {
+          "strike": 24500,
+          "entry_prem": 115.0,
+          "exit_prem": 111.5,
+          "net_pnl": -4815.62,
+          "return_pct_on_capital": -2.41,
+          "is_profit": false,
+          "exit_reason": "STOP_LOSS (-1.5%)"
+        },
+        "ITM": {
+          "strike": 24400,
+          "entry_prem": 180.0,
+          "exit_prem": 178.5,
+          "net_pnl": -2695.0,
+          "return_pct_on_capital": -1.35,
+          "is_profit": false,
+          "exit_reason": "EOD_EXIT (15:15)"
+        }
+      },
+      "notes": "EOD 2026-12-11: Spot 24500.0 -> 24500.0 | Combo LOSS INR -4165.97 (-2.08%) | Best: ITM"
+    },
+    {
+      "date": "2026-12-14",
+      "status": "PROFIT",
+      "entry_spot": 24592.4,
+      "exit_spot": 24739.28,
+      "ticks_count": 1,
+      "total_net_pnl": 11878.37,
+      "total_return_pct": 1.98,
+      "is_profit": true,
+      "best_mode": "ITM",
+      "worst_mode": "OTM",
+      "modes": {
+        "OTM": {
+          "strike": 24700,
+          "entry_prem": 77.34,
+          "exit_prem": 113.47,
+          "net_pnl": 3196.51,
+          "return_pct_on_capital": 1.6,
+          "is_profit": true,
+          "exit_reason": "TARGET_HIT (+3.0%)"
+        },
+        "ATM": {
+          "strike": 24600,
+          "entry_prem": 112.34,
+          "exit_prem": 182.28,
+          "net_pnl": 3973.59,
+          "return_pct_on_capital": 1.99,
+          "is_profit": true,
+          "exit_reason": "TARGET_HIT (+3.0%)"
+        },
+        "ITM": {
+          "strike": 24500,
+          "entry_prem": 175.06,
+          "exit_prem": 279.31,
+          "net_pnl": 4708.27,
+          "return_pct_on_capital": 2.35,
+          "is_profit": true,
+          "exit_reason": "TARGET_HIT (+3.0%)"
+        }
+      },
+      "notes": "Next-Day Auto Log 2026-12-14: Spot 24592.4 -> 24739.28 | PROFIT INR 11878.37 (1.98%) | Best: ITM"
+    },
+    {
+      "date": "2026-12-15",
+      "status": "PROFIT",
+      "entry_spot": 23690.83,
+      "exit_spot": 23887.67,
+      "ticks_count": 1,
+      "combo_net_pnl": 4038.95,
+      "total_net_pnl": 11773.42,
+      "total_return_pct": 2.02,
+      "is_profit": true,
+      "best_mode": "ITM",
+      "worst_mode": "OTM",
+      "active_modes": [
+        "OTM",
+        "ATM",
+        "ITM"
+      ],
+      "modes": {
+        "OTM": {
+          "strike": 23800,
+          "entry_prem": 76.79,
+          "exit_prem": 126.91,
+          "net_pnl": 3154.44,
+          "return_pct_on_capital": 1.58,
+          "is_profit": true,
+          "exit_reason": "TARGET_HIT (+3.0%)",
+          "active_in_next_day": true
+        },
+        "ATM": {
+          "strike": 23700,
+          "entry_prem": 111.79,
+          "exit_prem": 206.71,
+          "net_pnl": 3945.13,
+          "return_pct_on_capital": 1.97,
+          "is_profit": true,
+          "exit_reason": "TARGET_HIT (+3.0%)",
+          "active_in_next_day": true
+        },
+        "ITM": {
+          "strike": 23600,
+          "entry_prem": 174.04,
+          "exit_prem": 314.26,
+          "net_pnl": 4673.85,
+          "return_pct_on_capital": 2.34,
+          "is_profit": true,
+          "exit_reason": "TARGET_HIT (+3.0%)",
+          "active_in_next_day": true
+        }
+      },
+      "notes": "Next-Day [Combo: OTM,ATM,ITM] 2026-12-15: Spot 23690.83 -> 23887.67 | PROFIT INR 4038.95 (2.02%) | Best: ITM"
+    }
+  ],
+  "intraday_ticks": [
+    {
+      "date": "2026-12-11",
+      "time": "13:12:22",
+      "label": "Initial CLI Snapshot",
+      "spot_price": 24500.0,
+      "entry_spot": 24500.0,
+      "results": {
+        "OTM": {
+          "date": "2026-12-11",
+          "moneyness": "OTM",
+          "strike": 24600,
+          "option_type": "CE",
+          "direction": "BUY",
+          "entry_spot": 24500.0,
+          "exit_spot": 24500.0,
+          "entry_prem": 80.0,
+          "exit_prem": 75.0,
+          "lots": 33,
+          "deployed_capital": 198000.0,
+          "gross_pnl": -2970.0,
+          "est_charges": 2640.0,
+          "net_pnl": -5610.0,
+          "return_pct_on_trade": -1.5,
+          "return_pct_on_capital": -2.8,
+          "is_profit": false,
+          "exit_reason": "STOP_LOSS (-1.5%)"
+        },
+        "ATM": {
+          "date": "2026-12-11",
+          "moneyness": "ATM",
+          "strike": 24500,
+          "option_type": "CE",
+          "direction": "BUY",
+          "entry_spot": 24500.0,
+          "exit_spot": 24500.0,
+          "entry_prem": 115.0,
+          "exit_prem": 111.5,
+          "lots": 23,
+          "deployed_capital": 198375.0,
+          "gross_pnl": -2975.62,
+          "est_charges": 1840.0,
+          "net_pnl": -4815.62,
+          "return_pct_on_trade": -1.5,
+          "return_pct_on_capital": -2.41,
+          "is_profit": false,
+          "exit_reason": "STOP_LOSS (-1.5%)"
+        },
+        "ITM": {
+          "date": "2026-12-11",
+          "moneyness": "ITM",
+          "strike": 24400,
+          "option_type": "CE",
+          "direction": "BUY",
+          "entry_spot": 24500.0,
+          "exit_spot": 24500.0,
+          "entry_prem": 180.0,
+          "exit_prem": 178.5,
+          "lots": 14,
+          "deployed_capital": 189000.0,
+          "gross_pnl": -1575.0,
+          "est_charges": 1120.0,
+          "net_pnl": -2695.0,
+          "return_pct_on_trade": -0.83,
+          "return_pct_on_capital": -1.35,
+          "is_profit": false,
+          "exit_reason": "EOD_EXIT (15:15)"
+        }
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "time": "13:17:54",
+      "label": "Since-Start CLI Snapshot",
+      "spot_price": 24500.0,
+      "entry_spot": 24500.0,
+      "results": {
+        "OTM": {
+          "date": "2026-12-11",
+          "moneyness": "OTM",
+          "strike": 24600,
+          "option_type": "CE",
+          "direction": "BUY",
+          "entry_spot": 24500.0,
+          "exit_spot": 24500.0,
+          "entry_prem": 80.0,
+          "exit_prem": 75.0,
+          "lots": 33,
+          "deployed_capital": 198000.0,
+          "gross_pnl": -2970.0,
+          "est_charges": 2640.0,
+          "net_pnl": -5610.0,
+          "return_pct_on_trade": -1.5,
+          "return_pct_on_capital": -2.8,
+          "is_profit": false,
+          "exit_reason": "STOP_LOSS (-1.5%)"
+        },
+        "ATM": {
+          "date": "2026-12-11",
+          "moneyness": "ATM",
+          "strike": 24500,
+          "option_type": "CE",
+          "direction": "BUY",
+          "entry_spot": 24500.0,
+          "exit_spot": 24500.0,
+          "entry_prem": 115.0,
+          "exit_prem": 111.5,
+          "lots": 23,
+          "deployed_capital": 198375.0,
+          "gross_pnl": -2975.62,
+          "est_charges": 1840.0,
+          "net_pnl": -4815.62,
+          "return_pct_on_trade": -1.5,
+          "return_pct_on_capital": -2.41,
+          "is_profit": false,
+          "exit_reason": "STOP_LOSS (-1.5%)"
+        },
+        "ITM": {
+          "date": "2026-12-11",
+          "moneyness": "ITM",
+          "strike": 24400,
+          "option_type": "CE",
+          "direction": "BUY",
+          "entry_spot": 24500.0,
+          "exit_spot": 24500.0,
+          "entry_prem": 180.0,
+          "exit_prem": 178.5,
+          "lots": 14,
+          "deployed_capital": 189000.0,
+          "gross_pnl": -1575.0,
+          "est_charges": 1120.0,
+          "net_pnl": -2695.0,
+          "return_pct_on_trade": -0.83,
+          "return_pct_on_capital": -1.35,
+          "is_profit": false,
+          "exit_reason": "EOD_EXIT (15:15)"
+        }
+      }
+    }
+  ]
+}
